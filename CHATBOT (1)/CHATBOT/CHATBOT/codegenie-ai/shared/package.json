@@ -1,0 +1,8 @@
+{
+  "name": "shared",
+  "version": "1.0.0",
+  "description": "Common utilities and constants for CodeGenie AI monorepo",
+  "main": "index.js",
+  "private": true,
+  "type": "commonjs"
+}

@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  client:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./client:/app/client
+      - /app/client/node_modules
+    environment:
+      - VITE_API_URL=/api
+    depends_on:
+      - server
+
+  server:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./server:/app/server
+      - ./ai-engine:/app/ai-engine
+      - ./sandbox:/app/sandbox
+      - ./shared:/app/shared
+      - /app/server/node_modules
+    environment:
+      - PORT=3000
+      - MONGO_URI=mongodb://db:27017/codegenie
+      - JWT_SECRET=codegenie_ultra_secret_2026
+      - JWT_EXPIRES_IN=30d
+    depends_on:
+      - db
+
+  db:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - codegenie_data:/data/db
+
+volumes:
+  codegenie_data:

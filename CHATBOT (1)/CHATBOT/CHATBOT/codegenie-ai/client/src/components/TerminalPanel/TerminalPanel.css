@@ -1,0 +1,59 @@
+.terminal-panel {
+  flex: 1;
+  background: var(--bg-base);
+  height: 100%;
+  width: 100%;
+  padding: 12px 16px;
+  overflow-y: auto;
+  font-family: 'Fira Code', 'Consolas', monospace;
+  font-size: 0.82rem;
+  color: var(--text-sec);
+  cursor: text;
+}
+
+.terminal-line {
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+  display: flex;
+  gap: 12px;
+}
+
+.terminal-timestamp {
+  color: var(--text-dim);
+  font-size: 0.7rem;
+  min-width: 60px;
+}
+
+.terminal-line.error { color: var(--error); }
+.terminal-line.success { color: var(--success); }
+.terminal-line.system { color: var(--accent); opacity: 0.8; }
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.terminal-prompt {
+  color: var(--accent);
+  margin-right: 12px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.terminal-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.82rem;
+  caret-color: var(--accent);
+}
+
+::selection {
+  background: var(--accent-glow);
+  color: var(--text-main);
+}

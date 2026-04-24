@@ -1,0 +1,22 @@
+{
+  "name": "codegenie-ai",
+  "version": "1.0.0",
+  "description": "Full-stack AI-powered code generation and execution platform",
+  "private": true,
+  "scripts": {
+    "start": "node start_bot.js",
+    "dev": "npm run dev --prefix client & npm run dev --prefix server",
+    "install-all": "npm install",
+    "test": "npm run test --prefix client && npm run test --prefix server",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
+  },
+  "workspaces": [
+    "client",
+    "server",
+    "ai-engine",
+    "sandbox",
+    "shared",
+    "vscode-extension"
+  ]
+}

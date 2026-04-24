@@ -1,0 +1,237 @@
+.app-header {
+  height: var(--header-h);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px;
+  position: relative;
+  z-index: 200;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.platform-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+  margin-right: 1.5rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.platform-logo:hover {
+  opacity: 0.8;
+}
+
+.header-nav {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--border-light);
+}
+
+.nav-link-btn {
+  background: none;
+  border: none;
+  color: var(--text-sec);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.nav-link-btn:hover {
+  color: var(--text-main);
+  background: var(--bg-elevated);
+}
+
+.logo-icon {
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  max-width: 600px;
+}
+
+.global-search {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  height: 30px;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 10px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.global-search:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-surface);
+}
+
+.global-search i {
+  font-size: 0.8rem;
+  color: var(--text-mute);
+}
+
+.global-search input {
+  background: transparent;
+  border: none;
+  color: var(--text-sec);
+  font-size: 0.8rem;
+  flex: 1;
+  outline: none;
+  pointer-events: none;
+}
+
+.search-shortcut {
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  background: var(--bg-surface);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-light);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.model-select-compact {
+  background: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--text-sec);
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+}
+
+.icon-action-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-mute);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px;
+}
+
+.icon-action-btn:hover { color: var(--text-main); }
+.icon-action-btn i.has-key { color: var(--success); }
+
+.run-action-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 4px 14px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.run-action-btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.run-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.user-profile-mini {
+  width: 26px;
+  height: 26px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+/* Modal refinements */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  padding: 24px;
+  border-radius: 12px;
+  width: 400px;
+  box-shadow: var(--shadow-lg);
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.settings-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-sec);
+}
+
+.api-key-input {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  color: var(--text-main);
+  padding: 10px;
+  border-radius: 6px;
+  outline: none;
+}
+
+.primary-modal-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 0;
+  width: 100%;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}

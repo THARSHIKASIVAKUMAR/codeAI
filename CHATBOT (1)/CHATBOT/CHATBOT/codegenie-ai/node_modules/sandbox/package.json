@@ -1,0 +1,8 @@
+{
+  "name": "sandbox",
+  "version": "1.0.0",
+  "description": "Secure code execution environment",
+  "main": "executor.js",
+  "private": true,
+  "type": "commonjs"
+}

@@ -1,0 +1,132 @@
+{
+  "name": "codegenie-ai",
+  "displayName": "CodeGenie AI",
+  "description": "AI-powered coding assistant with Gemini & Ollama support. Chat, explain, fix, and generate code directly in VS Code.",
+  "version": "1.0.0",
+  "publisher": "CodeGenieAI",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Programming Languages",
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "copilot",
+    "chat",
+    "ollama",
+    "gemini",
+    "codegen"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codegenie-explorer",
+          "title": "CodeGenie AI",
+          "icon": "media/icon.png"
+        }
+      ]
+    },
+    "views": {
+      "codegenie-explorer": [
+        {
+          "id": "codegenie-sidebar",
+          "name": "Chat",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codegenie.explainCode",
+        "title": "CodeGenie: Explain Selection",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "codegenie.fixCode",
+        "title": "CodeGenie: Fix Selection",
+        "icon": "$(wrench)"
+      },
+      {
+        "command": "codegenie.addTests",
+        "title": "CodeGenie: Generate Tests",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "codegenie.refactorCode",
+        "title": "CodeGenie: Refactor Selection",
+        "icon": "$(symbol-interface)"
+      },
+      {
+        "command": "codegenie.generateDocs",
+        "title": "CodeGenie: Generate Docs",
+        "icon": "$(book)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "codegenie.explainCode",
+          "when": "editorHasSelection",
+          "group": "0_codegenie@1"
+        },
+        {
+          "command": "codegenie.fixCode",
+          "when": "editorHasSelection",
+          "group": "0_codegenie@2"
+        },
+        {
+          "command": "codegenie.addTests",
+          "when": "editorHasSelection",
+          "group": "0_codegenie@3"
+        },
+        {
+          "command": "codegenie.refactorCode",
+          "when": "editorHasSelection",
+          "group": "0_codegenie@4"
+        },
+        {
+          "command": "codegenie.generateDocs",
+          "when": "editorHasSelection",
+          "group": "0_codegenie@5"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "codegenie.explainCode",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "codegenie.explainCode",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e",
+        "when": "editorHasSelection"
+      },
+      {
+        "command": "codegenie.fixCode",
+        "key": "ctrl+shift+f",
+        "mac": "cmd+shift+f",
+        "when": "editorHasSelection"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "echo Done",
+    "package": "npx vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.75.0",
+    "@types/node": "16.x"
+  }
+}

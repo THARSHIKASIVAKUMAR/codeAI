@@ -1,0 +1,42 @@
+.codegenie-footer {
+  height: var(--footer-h);
+  background: var(--bg-base);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  font-size: 0.7rem;
+  color: var(--text-mute);
+  z-index: 100;
+}
+
+.status-left, .status-right {
+  display: flex;
+  height: 100%;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  height: 100%;
+  cursor: pointer;
+  transition: var(--transition);
+  border-right: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.status-item:last-child {
+  border-right: none;
+}
+
+.status-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+}
+
+.status-item i {
+  color: var(--accent);
+  font-size: 0.8rem;
+}
